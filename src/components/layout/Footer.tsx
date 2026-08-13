@@ -1,12 +1,26 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, MessageCircle, Clock, Facebook, Instagram } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { restaurant, NAV_LINKS } from "@/data/restaurant";
+import { restaurant } from "@/data/restaurant";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 import { buildWhatsAppUrl, createGeneralWhatsAppMessage } from "@/lib/whatsapp";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { lang } = useLanguage();
+
+  const navLinks = [
+    { label: getTranslation(lang, "home"), href: "/" },
+    { label: getTranslation(lang, "about"), href: "/about" },
+    { label: getTranslation(lang, "menu"), href: "/menu" },
+    { label: getTranslation(lang, "gallery"), href: "/#galerie" },
+    { label: getTranslation(lang, "faq"), href: "/#faq" },
+    { label: getTranslation(lang, "contact"), href: "/contact" },
+  ];
 
   return (
     <footer className="bg-anthracite-800 text-cream">
@@ -25,7 +39,7 @@ export function Footer() {
               <span className="font-display text-lg font-bold">Les Délices</span>
             </div>
             <p className="text-sm leading-relaxed text-anthracite-200">
-              {restaurant.shortDescription}
+              {getTranslation(lang, "footer_tagline")}
             </p>
             {(restaurant.social?.facebook || restaurant.social?.instagram) && (
               <div className="flex gap-3 pt-1">
@@ -61,7 +75,7 @@ export function Footer() {
               Navigation
             </h3>
             <ul className="flex flex-col gap-2.5">
-              {NAV_LINKS.map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -110,7 +124,7 @@ export function Footer() {
           {/* Horaires */}
           <div>
             <h3 className="mb-4 font-display text-base font-semibold text-gold-300">
-              Horaires
+              {getTranslation(lang, "footer_hours")}
             </h3>
             <ul className="flex flex-col gap-2.5 text-sm text-anthracite-200">
               {restaurant.openingHours.map((oh) => (
@@ -118,11 +132,6 @@ export function Footer() {
                   <Clock className="mt-0.5 h-4 w-4 flex-shrink-0 text-ember-400" />
                   <span>
                     {oh.days} · {oh.hours}
-                    {oh.isProvisional && (
-                      <span className="ml-1.5 text-xs italic text-anthracite-400">
-                        (provisoire)
-                      </span>
-                    )}
                   </span>
                 </li>
               ))}
@@ -132,12 +141,12 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-center text-xs text-anthracite-400 sm:flex-row sm:text-left">
           <p>
-            © {year} {restaurant.name}. Tous droits réservés.
+            © {year} {restaurant.name}. {getTranslation(lang, "footer_rights")}
           </p>
           <p>
-            Site conçu avec soin ·{" "}
+            {getTranslation(lang, "contact")}:{" "}
             <Link href="/contact" className="underline-offset-2 hover:text-ember-400 hover:underline">
-              Nous contacter
+              {getTranslation(lang, "btn_contact")}
             </Link>
           </p>
         </div>

@@ -1,33 +1,30 @@
-import type { Metadata } from "next";
+"use client";
+
 import { MapPin, Phone, MessageCircle, Clock } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { restaurant } from "@/data/restaurant";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 import { buildWhatsAppUrl, createGeneralWhatsAppMessage } from "@/lib/whatsapp";
-import { buildMetadata } from "@/lib/seo";
-
-export const metadata: Metadata = buildMetadata({
-  title: "Contact",
-  description:
-    "Contactez le Restaurant Les Délices à New-Bell, Douala par téléphone, WhatsApp ou via notre formulaire de contact.",
-  path: "/contact",
-});
 
 const mapQuery = encodeURIComponent(
   `${restaurant.address.line1}, ${restaurant.address.city}, ${restaurant.address.country}`
 );
 
 export default function ContactPage() {
+  const { lang } = useLanguage();
+
   return (
     <>
       <section className="relative overflow-hidden bg-anthracite-800 pb-20 pt-32 sm:pb-24 sm:pt-36">
         <div aria-hidden="true" className="absolute inset-0 bg-ember-radial opacity-50" />
         <Container className="relative z-10">
           <SectionHeading
-            eyebrow="Restons en contact"
-            title="Contactez-nous"
-            description="Une question, une réservation, une envie de commande ? Écrivez-nous, nous vous répondons rapidement."
+            eyebrow={getTranslation(lang, "contact_page_eyebrow")}
+            title={getTranslation(lang, "contact_page_title")}
+            description={getTranslation(lang, "contact_page_desc")}
             light
           />
         </Container>
@@ -40,7 +37,7 @@ export default function ContactPage() {
             <div className="lg:col-span-3">
               <div className="rounded-xl2 border border-anthracite-100 bg-white p-6 shadow-card sm:p-8">
                 <h2 className="mb-6 font-display text-xl font-semibold text-anthracite-800">
-                  Envoyez-nous un message
+                  {getTranslation(lang, "contact_form_title")}
                 </h2>
                 <ContactForm />
               </div>
@@ -48,11 +45,11 @@ export default function ContactPage() {
 
             {/* Infos + carte */}
             <div className="flex flex-col gap-6 lg:col-span-2">
-              <InfoCard icon={MapPin} title="Adresse">
+              <InfoCard icon={MapPin} title={getTranslation(lang, "info_address")}>
                 {restaurant.address.line1}, {restaurant.address.city},{" "}
                 {restaurant.address.country}
               </InfoCard>
-              <InfoCard icon={Phone} title="Téléphone">
+              <InfoCard icon={Phone} title={getTranslation(lang, "info_phone")}>
                 <a href={`tel:${restaurant.phone.replace(/\s/g, "")}`} className="hover:text-ember-500">
                   {restaurant.phone}
                 </a>
@@ -67,15 +64,10 @@ export default function ContactPage() {
                   {restaurant.whatsapp}
                 </a>
               </InfoCard>
-              <InfoCard icon={Clock} title="Horaires">
+              <InfoCard icon={Clock} title={getTranslation(lang, "info_hours")}>
                 {restaurant.openingHours.map((oh) => (
                   <span key={oh.days} className="block">
                     {oh.days} · {oh.hours}
-                    {oh.isProvisional && (
-                      <span className="ml-1.5 text-xs italic text-anthracite-300">
-                        (provisoire)
-                      </span>
-                    )}
                   </span>
                 ))}
               </InfoCard>

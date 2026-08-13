@@ -23,7 +23,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "salade-fraicheur",
     name: "Salade fraîcheur tropicale",
+    nameEn: "Tropical Fresh Salad",
     description: "Avocat croquant, mangue fraîche, concombres et légumes de saison, vinaigrette zeste de citron.",
+    descriptionEn: "Crispy avocado, fresh mango, cucumber, and seasonal vegetables with lime zest vinaigrette.",
     price: 2500,
     category: "entrees",
     image: "/images/salade-fraicheur.jpg",
@@ -32,7 +34,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "beignets-crevettes",
     name: "Beignets de crevettes du Littoral",
+    nameEn: "Littoral Shrimp Fritters",
     description: "Crevettes sauvages croustillantes à l'extérieur, moelleuses à l'intérieur, sauce pimentée maison.",
+    descriptionEn: "Crispy wild shrimp fritters, tender inside, served with homemade chili dipping sauce.",
     price: 3500,
     category: "entrees",
     image: "/images/beignets-crevettes.jpg",
@@ -41,7 +45,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "assiette-decouverte",
     name: "Assiette découverte Les Délices",
+    nameEn: "Les Délices Discovery Platter",
     description: "Sélection gourmande de mini-brochettes Suya, chips de plantain et sauces locales à partager.",
+    descriptionEn: "Gourmet selection of mini Suya skewers, plantain chips, and artisanal local dips to share.",
     price: 4000,
     category: "entrees",
     image: "/images/assiette-decouverte.jpg",
@@ -50,7 +56,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "poulet-braise",
     name: "Poulet braisé aux épices maison",
+    nameEn: "Flame-Grilled Spiced Chicken",
     description: "Quartier de poulet mariné aux épices locales, braisé au feu de bois, servi avec plantains frits (Dodo).",
+    descriptionEn: "Quarter chicken marinated in local spices, flame-grilled on wood-fire, served with fried plantains (Dodo).",
     price: 5000,
     category: "plats",
     image: "/images/poulet-braise.jpg",
@@ -60,7 +68,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "poisson-braise",
     name: "Poisson braisé de Kribi",
+    nameEn: "Kribi Wood-Grilled Fish",
     description: "Poisson entier mariné et braisé au charbon de bois, concassé de tomates, piment frais et plantains.",
+    descriptionEn: "Whole captain fish marinated and charcoal-grilled, topped with fresh tomato-onion salsa and plantains.",
     price: 6000,
     category: "plats",
     image: "/images/poisson-braise.jpg",
@@ -70,7 +80,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "ndole-accompagne",
     name: "Ndolé Royal garni",
+    nameEn: "Royal Ndolé Stew",
     description: "Ndolé traditionnel aux crevettes géantes et viande de bœuf, servi avec Miondo et plantains mûrs.",
+    descriptionEn: "Traditional Ndolé bitterleaf stew with jumbo prawns and tender beef, served with Miondo and ripe plantains.",
     price: 4500,
     category: "plats",
     image: "/images/ndole-accompagne.jpg",
@@ -80,7 +92,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "banane-malaxee",
     name: "Banane malaxée traditionnelle",
+    nameEn: "Traditional Stewed Plantains",
     description: "Banane malaxée mijotée aux épices du terroir, poisson fumé et écrevisses.",
+    descriptionEn: "Traditional stewed green plantains cooked with local spices, smoked fish, and crayfish.",
     price: 4000,
     category: "plats",
     image: "/images/banane-malaxee.jpg",
@@ -90,7 +104,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "riz-sauce-arachide",
     name: "Riz sauce arachide & poulet",
+    nameEn: "Rice with Peanut Sauce & Chicken",
     description: "Riz blanc parfumé généreusement nappé d'une sauce d'arachide onctueuse et cuisse de poulet.",
+    descriptionEn: "Fragrant white rice generously topped with smooth peanut sauce and chicken leg.",
     price: 4500,
     category: "plats",
     image: "/images/riz-sauce-arachide-poulet.jpg",
@@ -100,7 +116,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "taro-sauce-jaune",
     name: "Taro à la sauce jaune",
+    nameEn: "Taro with Yellow Soup",
     description: "Taro pilé traditionnel servi avec la mythique sauce jaune raffinée, tripes et bœuf.",
+    descriptionEn: "Traditional pounded taro served with refined yellow sauce, beef, and tripe.",
     price: 5500,
     category: "plats",
     image: "/images/taro-sauce-jaune.jpg",
@@ -110,7 +128,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "kondre-banane",
     name: "Kondré de banane plantain",
+    nameEn: "Plantain Kondré Stew",
     description: "Plat mijoté traditionnel de plantains aux épices aromatiques et viande savoureuse.",
+    descriptionEn: "Traditional plantain stew cooked with aromatic spices and savory tender meat.",
     price: 5000,
     category: "plats",
     image: "/images/kondre-banane.jpg",
@@ -120,7 +140,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "brochettes-viande",
     name: "Brochettes de bœuf épicées (Suya)",
+    nameEn: "Spicy Beef Skewers (Suya)",
     description: "Dés de bœuf tendres enrobés d'épices Kankankan, grillés minute, accompagnés de rondelles d'oignons.",
+    descriptionEn: "Tender beef cubes coated in Kankankan roasted spices, flame-grilled with onion rings.",
     price: 4000,
     category: "grillades",
     image: "/images/brochettes-viande.jpg",
@@ -129,7 +151,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "grillade-mixte",
     name: "Grillade mixte prestige",
+    nameEn: "Prestige Mixed Grill Platter",
     description: "Plateau généreux de brochettes, ailes de poulet et saucisses grillées, idéal à partager à plusieurs.",
+    descriptionEn: "Generous platter of beef skewers, chicken wings, and grilled sausages, perfect for sharing.",
     price: 7500,
     category: "grillades",
     image: "/images/grillade-mixte.jpg",
@@ -139,7 +163,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "salade-fruits",
     name: "Salade de fruits tropicaux",
+    nameEn: "Tropical Fruit Salad",
     description: "Papaye, ananas, mangue et fruit de la passion fraîchement découpés.",
+    descriptionEn: "Freshly sliced papaya, pineapple, mango, and passion fruit.",
     price: 2000,
     category: "desserts",
     image: "/images/salade-fraicheur.jpg",
@@ -148,7 +174,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "dessert-maison",
     name: "Gourmandise sucrée du Chef",
+    nameEn: "Chef's Sweet Delight",
     description: "La suggestion douce de la maison préparée chaque jour selon l'inspiration.",
+    descriptionEn: "Homemade daily dessert special crafted with fresh tropical ingredients.",
     price: 2500,
     category: "desserts",
     image: "/images/beignets-crevettes.jpg",
@@ -157,7 +185,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "eau-minerale",
     name: "Eau minérale naturelle",
+    nameEn: "Natural Mineral Water",
     description: "Bouteille fraîche 50cl.",
+    descriptionEn: "Chilled 50cl mineral water bottle.",
     price: 500,
     category: "boissons",
     image: "/images/jus-naturel.jpg",
@@ -166,7 +196,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "jus-naturel",
     name: "Jus naturels (Foléré & Gingembre)",
+    nameEn: "Natural Juices (Foléré & Ginger)",
     description: "Jus artisanaux d'hibiscus (Bissap) et gingembre frais pressés maison.",
+    descriptionEn: "Homemade artisanal Hibiscus (Bissap) and fresh ginger juices.",
     price: 1500,
     category: "boissons",
     image: "/images/jus-naturel.jpg",
@@ -175,7 +207,9 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: "boisson-gazeuse",
     name: "Boissons rafraîchissantes",
+    nameEn: "Refreshing Soft Drinks",
     description: "Sélection de sodas et boissons gazeuses servies très fraîches.",
+    descriptionEn: "Selection of chilled sodas and sparkling beverages.",
     price: 1000,
     category: "boissons",
     image: "/images/jus-naturel.jpg",

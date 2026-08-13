@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useLanguage } from "@/context/LanguageContext";
 import { buildWhatsAppUrl, createContactWhatsAppMessage } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ const contactSchema = z.object({
 type ContactFormValues = z.infer<typeof contactSchema>;
 
 export function ContactForm() {
+  const { lang } = useLanguage();
   const [submitted, setSubmitted] = useState(false);
   const {
     register,
@@ -40,8 +42,6 @@ export function ContactForm() {
   } = useForm<ContactFormValues>({ resolver: zodResolver(contactSchema) });
 
   const onSubmit = async (data: ContactFormValues) => {
-    // Aucun backend n'étant prévu au périmètre (cf. cahier des charges),
-    // le message est transmis directement au restaurant via WhatsApp.
     const url = buildWhatsAppUrl(createContactWhatsAppMessage(data));
     window.open(url, "_blank", "noopener,noreferrer");
     setSubmitted(true);
@@ -53,14 +53,15 @@ export function ContactForm() {
       <div className="flex flex-col items-center gap-4 rounded-xl2 border border-ember-200 bg-ember-50 p-10 text-center">
         <CheckCircle2 className="h-10 w-10 text-ember-500" />
         <p className="font-display text-lg font-semibold text-anthracite-800">
-          Votre message a été préparé !
+          {lang === "en" ? "Your message has been prepared!" : "Votre message a été préparé !"}
         </p>
         <p className="max-w-sm text-sm text-anthracite-500">
-          Une fenêtre WhatsApp s&apos;est ouverte avec votre message. Il ne vous reste plus qu&apos;à
-          l&apos;envoyer pour joindre le restaurant.
+          {lang === "en"
+            ? "A WhatsApp window has opened with your message. Just hit send to contact the restaurant."
+            : "Une fenêtre WhatsApp s'est ouverte avec votre message. Il ne vous reste plus qu'à l'envoyer pour joindre le restaurant."}
         </p>
         <Button variant="outline" onClick={() => setSubmitted(false)}>
-          Envoyer un autre message
+          {lang === "en" ? "Send another message" : "Envoyer un autre message"}
         </Button>
       </div>
     );
@@ -68,18 +69,18 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
-      <Field label="Nom" htmlFor="name" error={errors.name?.message}>
+      <Field label={lang === "en" ? "Full Name" : "Nom"} htmlFor="name" error={errors.name?.message}>
         <input
           id="name"
           type="text"
           autoComplete="name"
-          placeholder="Votre nom"
+          placeholder={lang === "en" ? "Your full name" : "Votre nom"}
           className={inputClass(!!errors.name)}
           {...register("name")}
         />
       </Field>
 
-      <Field label="Téléphone" htmlFor="phone" error={errors.phone?.message}>
+      <Field label={lang === "en" ? "Phone Number" : "Téléphone"} htmlFor="phone" error={errors.phone?.message}>
         <input
           id="phone"
           type="tel"
@@ -90,11 +91,11 @@ export function ContactForm() {
         />
       </Field>
 
-      <Field label="Sujet" htmlFor="subject" error={errors.subject?.message}>
+      <Field label={lang === "en" ? "Subject" : "Sujet"} htmlFor="subject" error={errors.subject?.message}>
         <input
           id="subject"
           type="text"
-          placeholder="Réservation, question sur le menu…"
+          placeholder={lang === "en" ? "Table reservation, menu question..." : "Réservation, question sur le menu…"}
           className={inputClass(!!errors.subject)}
           {...register("subject")}
         />
@@ -104,7 +105,7 @@ export function ContactForm() {
         <textarea
           id="message"
           rows={5}
-          placeholder="Écrivez votre message ici…"
+          placeholder={lang === "en" ? "Write your message here..." : "Écrivez votre message ici…"}
           className={cn(inputClass(!!errors.message), "resize-none")}
           {...register("message")}
         />
@@ -117,11 +118,18 @@ export function ContactForm() {
         icon={isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
         className="mt-2 w-full sm:w-auto"
       >
-        {isSubmitting ? "Envoi en cours…" : "Envoyer"}
+        {isSubmitting
+          ? lang === "en"
+            ? "Sending..."
+            : "Envoi en cours…"
+          : lang === "en"
+          ? "Send via WhatsApp"
+          : "Envoyer via WhatsApp"}
       </Button>
       <p className="text-xs text-anthracite-400">
-        En cliquant sur « Envoyer », votre message sera transmis via WhatsApp au{" "}
-        {process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? "restaurant" : "Restaurant Les Délices"}.
+        {lang === "en"
+          ? "Clicking 'Send' will transmit your message directly via WhatsApp to Restaurant Les Délices."
+          : "En cliquant sur « Envoyer », votre message sera transmis via WhatsApp au Restaurant Les Délices."}
       </p>
     </form>
   );

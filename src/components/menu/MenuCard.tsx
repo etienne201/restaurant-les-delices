@@ -1,12 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { formatPrice, cn } from "@/lib/utils";
 import { buildWhatsAppUrl, createWhatsAppMessage } from "@/lib/whatsapp";
 import { MENU_CATEGORIES } from "@/data/menu";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 import { Badge } from "@/components/ui/Badge";
 import type { MenuItem } from "@/types";
 
 export function MenuCard({ item, className }: { item: MenuItem; className?: string }) {
+  const { lang } = useLanguage();
   const categoryLabel = MENU_CATEGORIES.find((c) => c.id === item.category)?.label;
   const whatsappUrl = buildWhatsAppUrl(createWhatsAppMessage(item, categoryLabel));
 
@@ -28,7 +33,7 @@ export function MenuCard({ item, className }: { item: MenuItem; className?: stri
         <div className="absolute inset-0 bg-gradient-to-t from-anthracite-900/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {item.featured && (
           <Badge variant="gold" className="absolute left-3 top-3 shadow-sm backdrop-blur-md">
-            ⭐ Spécialité Phare
+            ⭐ {lang === "en" ? "Chef's Special" : "Spécialité Phare"}
           </Badge>
         )}
       </div>
@@ -36,17 +41,19 @@ export function MenuCard({ item, className }: { item: MenuItem; className?: stri
       <div className="flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-display text-lg font-semibold text-anthracite-800">
-            {item.name}
+            {lang === "en" ? item.nameEn || item.name : item.name}
           </h3>
           <span className="whitespace-nowrap font-display text-lg font-bold text-ember-500">
             {formatPrice(item.price)}
           </span>
         </div>
         <p className="flex-1 text-sm leading-relaxed text-anthracite-500">
-          {item.description}
+          {lang === "en" ? item.descriptionEn || item.description : item.description}
         </p>
         {item.isPriceIndicative && (
-          <span className="text-xs italic text-anthracite-300">Prix indicatif</span>
+          <span className="text-xs italic text-anthracite-300">
+            {getTranslation(lang, "menu_indicative")}
+          </span>
         )}
 
         <a
@@ -57,7 +64,7 @@ export function MenuCard({ item, className }: { item: MenuItem; className?: stri
           aria-label={`Demander des informations sur ${item.name} via WhatsApp`}
         >
           <MessageCircle className="h-4 w-4" />
-          Commander via WhatsApp
+          {getTranslation(lang, "order_whatsapp")}
         </a>
       </div>
     </article>

@@ -1,28 +1,35 @@
+"use client";
+
 import Image from "next/image";
 import { Flame, Leaf, Users } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { LinkButton } from "@/components/ui/Button";
 import { restaurant } from "@/data/restaurant";
-
-const highlights = [
-  {
-    icon: Flame,
-    title: "Cuisine généreuse",
-    text: "Des plats copieux, préparés avec des ingrédients frais et de saison.",
-  },
-  {
-    icon: Leaf,
-    title: "Recettes soignées",
-    text: "Un savoir-faire local mis en valeur dans chaque assiette.",
-  },
-  {
-    icon: Users,
-    title: "Cadre chaleureux",
-    text: "Un espace convivial pensé pour les repas entre proches.",
-  },
-];
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 
 export function About() {
+  const { lang } = useLanguage();
+
+  const highlights = [
+    {
+      icon: Flame,
+      title: getTranslation(lang, "about_highlight1_title"),
+      text: getTranslation(lang, "about_highlight1_desc"),
+    },
+    {
+      icon: Leaf,
+      title: getTranslation(lang, "about_highlight2_title"),
+      text: getTranslation(lang, "about_highlight2_desc"),
+    },
+    {
+      icon: Users,
+      title: getTranslation(lang, "about_highlight3_title"),
+      text: getTranslation(lang, "about_highlight3_desc"),
+    },
+  ];
+
   return (
     <section className="bg-cream py-20 sm:py-28">
       <Container>
@@ -40,25 +47,25 @@ export function About() {
             <div className="absolute -bottom-6 -left-6 hidden w-52 rounded-xl2 border border-gold-400/20 bg-white p-4 shadow-card sm:block">
               <p className="font-display text-3xl font-bold text-ember-500">100%</p>
               <p className="text-xs font-semibold text-anthracite-800">
-                Spécialités Camerounaises
+                {getTranslation(lang, "about_badge_spec")}
               </p>
               <p className="mt-0.5 text-[11px] text-anthracite-500">
-                Ingrédients frais & recettes mijotées maison
+                {getTranslation(lang, "about_badge_fresh")}
               </p>
             </div>
           </div>
 
           <div className="order-1 flex flex-col gap-6 lg:order-2">
             <SectionHeading
-              eyebrow="Bienvenue chez nous"
+              eyebrow={getTranslation(lang, "about_eyebrow")}
               title={restaurant.name}
               align="left"
             />
             <p className="text-base leading-relaxed text-anthracite-600 sm:text-lg">
-              {restaurant.welcomeParagraph}
+              {getTranslation(lang, "about_welcome")}
             </p>
             <p className="text-sm leading-relaxed text-anthracite-500 sm:text-base">
-              {restaurant.history}
+              {getTranslation(lang, "about_history")}
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-3">
@@ -71,6 +78,12 @@ export function About() {
                   <p className="text-xs leading-relaxed text-anthracite-500">{text}</p>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-4">
+              <LinkButton href="/about#equipe" variant="outline">
+                {getTranslation(lang, "about_meet_team")}
+              </LinkButton>
             </div>
           </div>
         </div>

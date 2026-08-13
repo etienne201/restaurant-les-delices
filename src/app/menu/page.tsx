@@ -1,26 +1,23 @@
-import type { Metadata } from "next";
+"use client";
+
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MenuTabs } from "@/components/menu/MenuTabs";
 import { CTASection } from "@/components/sections/CTASection";
-import { buildMetadata } from "@/lib/seo";
-
-export const metadata: Metadata = buildMetadata({
-  title: "Notre Menu",
-  description:
-    "Découvrez le menu du Restaurant Les Délices à New-Bell, Douala : entrées, plats principaux, grillades, desserts et boissons.",
-  path: "/menu",
-});
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 
 export default function MenuPage() {
+  const { lang } = useLanguage();
+
   return (
     <>
       <section className="bg-anthracite-800 pb-16 pt-32 sm:pb-20 sm:pt-36">
         <Container>
           <SectionHeading
-            eyebrow="La carte"
-            title="Notre menu"
-            description="Une sélection de plats généreux et savoureux. Cliquez sur un plat pour obtenir plus d'informations ou commander directement via WhatsApp."
+            eyebrow={getTranslation(lang, "menu_eyebrow")}
+            title={getTranslation(lang, "menu_title")}
+            description={getTranslation(lang, "menu_desc")}
             light
           />
         </Container>
@@ -30,8 +27,7 @@ export default function MenuPage() {
         <Container>
           <MenuTabs />
           <p className="mx-auto mt-10 max-w-2xl text-center text-xs italic text-anthracite-400">
-            Les prix affichés sont indicatifs et seront confirmés par le restaurant avant mise en
-            production définitive du site.
+            {getTranslation(lang, "menu_disclaimer")}
           </p>
         </Container>
       </section>

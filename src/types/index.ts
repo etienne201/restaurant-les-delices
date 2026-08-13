@@ -20,7 +20,9 @@ export interface MenuCategory {
 export interface MenuItem {
   id: string;
   name: string;
+  nameEn?: string;
   description: string;
+  descriptionEn?: string;
   price: number; // en FCFA
   category: MenuCategoryId;
   image: string;
@@ -32,14 +34,18 @@ export interface MenuItem {
 export interface FaqItem {
   id: string;
   question: string;
+  questionEn?: string;
   answer: string;
+  answerEn?: string;
 }
 
 export interface Testimonial {
   id: string;
   author: string;
   role?: string;
+  roleEn?: string;
   quote: string;
+  quoteEn?: string;
   rating: 1 | 2 | 3 | 4 | 5;
 }
 
@@ -47,6 +53,7 @@ export interface GalleryImage {
   id: string;
   src: string;
   alt: string;
+  altEn?: string;
   category: "plats" | "salle" | "ambiance" | "cuisine" | "grillades" | "boissons";
 }
 

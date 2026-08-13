@@ -1,13 +1,22 @@
+"use client";
+
 import { Star, Quote } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TESTIMONIALS } from "@/data/testimonials";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 
 export function Testimonials() {
+  const { lang } = useLanguage();
+
   return (
     <section className="bg-cream py-20 sm:py-28">
       <Container>
-        <SectionHeading eyebrow="Ils nous ont visités" title="Ce que disent nos clients" />
+        <SectionHeading
+          eyebrow={getTranslation(lang, "testimonials_eyebrow")}
+          title={getTranslation(lang, "testimonials_title")}
+        />
 
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((t) => (
@@ -17,7 +26,7 @@ export function Testimonials() {
             >
               <Quote className="h-7 w-7 text-gold-400" aria-hidden="true" />
               <blockquote className="flex-1 text-sm leading-relaxed text-anthracite-600 sm:text-base">
-                {t.quote}
+                {lang === "en" ? t.quoteEn || t.quote : t.quote}
               </blockquote>
               <div className="flex items-center gap-1" aria-label={`Note : ${t.rating} sur 5`}>
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -31,8 +40,10 @@ export function Testimonials() {
               </div>
               <figcaption className="text-sm font-semibold text-anthracite-800">
                 {t.author}
-                {t.role && (
-                  <span className="ml-1.5 font-normal text-anthracite-400">— {t.role}</span>
+                {(t.roleEn || t.role) && (
+                  <span className="ml-1.5 font-normal text-anthracite-400">
+                    — {lang === "en" ? t.roleEn || t.role : t.role}
+                  </span>
                 )}
               </figcaption>
             </figure>

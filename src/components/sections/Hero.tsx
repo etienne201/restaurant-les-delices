@@ -1,11 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import { ChefHat, MessageCircle, UtensilsCrossed } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LinkButton } from "@/components/ui/Button";
 import { restaurant } from "@/data/restaurant";
+import { useLanguage } from "@/context/LanguageContext";
+import { getTranslation } from "@/lib/translations";
 import { buildWhatsAppUrl, createGeneralWhatsAppMessage } from "@/lib/whatsapp";
 
 export function Hero() {
+  const { lang } = useLanguage();
+
   return (
     <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-anthracite-800 pt-24">
       {/* Image de fond */}
@@ -26,7 +32,7 @@ export function Hero() {
         <div className="max-w-2xl animate-fade-up">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
             <ChefHat className="h-3.5 w-3.5" />
-            Gastronomie Camerounaise · New-Bell, Douala
+            {getTranslation(lang, "hero_badge")}
           </span>
 
           <h1 className="font-display text-4xl font-bold leading-[1.08] text-cream sm:text-5xl md:text-6xl">
@@ -34,23 +40,23 @@ export function Hero() {
           </h1>
 
           <p className="mt-5 font-script text-2xl text-gold-300 sm:text-3xl">
-            {restaurant.tagline}
+            {getTranslation(lang, "hero_tagline")}
           </p>
 
           <p className="mt-6 max-w-lg text-base leading-relaxed text-anthracite-100/85 sm:text-lg">
-            {restaurant.shortDescription}
+            {getTranslation(lang, "hero_description")}
           </p>
 
           {/* Badges de spécialités locales */}
           <div className="mt-6 flex flex-wrap gap-2.5 text-xs text-cream/80">
             <span className="rounded-md border border-gold-400/20 bg-anthracite-900/60 px-3 py-1 backdrop-blur-sm">
-              🔥 Braisé au Feu de Bois
+              {getTranslation(lang, "badge_wood_fire")}
             </span>
             <span className="rounded-md border border-gold-400/20 bg-anthracite-900/60 px-3 py-1 backdrop-blur-sm">
-              🌿 Ndolé Traditional
+              {getTranslation(lang, "badge_ndole")}
             </span>
             <span className="rounded-md border border-gold-400/20 bg-anthracite-900/60 px-3 py-1 backdrop-blur-sm">
-              🍹 Jus de Foléré & Gingembre
+              {getTranslation(lang, "badge_juices")}
             </span>
           </div>
 
@@ -60,7 +66,7 @@ export function Hero() {
               size="lg"
               icon={<UtensilsCrossed className="h-5 w-5" />}
             >
-              Découvrir notre menu
+              {getTranslation(lang, "btn_discover_menu")}
             </LinkButton>
             <LinkButton
               href={buildWhatsAppUrl(createGeneralWhatsAppMessage())}
@@ -71,7 +77,7 @@ export function Hero() {
               icon={<MessageCircle className="h-5 w-5" />}
               className="border-cream/40 text-cream hover:bg-cream hover:text-anthracite-800"
             >
-              Nous contacter
+              {getTranslation(lang, "btn_contact")}
             </LinkButton>
           </div>
         </div>
